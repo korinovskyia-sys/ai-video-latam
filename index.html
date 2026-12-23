@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-відео для бізнесу — курс Visual360</title>
+<meta name="description" content="Навчимо створювати AI-відео для бізнесу з нуля й доведемо до перших замовлень з доходом $2,000–5,000 на місяць.">
+<meta property="og:title" content="AI-відео для бізнесу — курс Visual360">
+<meta property="og:description" content="AI-фільми, AI-аватари й AI-мультфільми для брендів. Від першого промпту до першого клієнта.">
+<meta property="og:image" content="media/hero-poster.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,Arial,sans-serif;color:#1d1f24;background:#fff;-webkit-text-size-adjust:100%}
+section{display:block}
+section[id]{scroll-margin-top:0}
+img,video{max-width:100%}
+.snd-btn .ic-on{display:none}
+.snd-btn.on .ic-on{display:contents}
+.snd-btn.on .ic-off{display:none}
+.snd-btn .ic-off{display:contents}
+.form-ok[hidden]{display:none!important}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* Main */
+.s-main{margin:0;background:#fff;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-main a{color:#2b44d6}
+.s-main a:hover{color:#1c2f9e}
+.s-main input::placeholder{color:#7b7f88}
+.s-main input:focus,.s-main select:focus{outline:2px solid #2b44d6;outline-offset:1px}
+@media (max-width:760px){.s-main .hero-main{flex-direction:column;gap:24px!important}
+.s-main .hero-left{display:contents!important}
+.s-main .hero-media{order:4}
+.s-main .hero-media-box{min-height:320px!important}
+.s-main .hero-form{order:5}
+.s-main .hero-proof{order:6}}
+/* Formats */
+.s-formats{margin:0;background:#fff;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-formats a{color:#2b44d6}
+.s-formats a:hover{color:#1c2f9e}
+@media (max-width:1000px){.s-formats .fm-row{flex-direction:column}
+.s-formats .fm-row>article,.s-formats .fm-row>div:not(.fm-op){flex:none!important}
+.s-formats .fm-op{align-self:center}
+.s-formats .fm-row>article>div:first-child{aspect-ratio:3/4!important}}
+/* Anatomy */
+.s-anatomy{margin:0;background:#f4f6f9;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-anatomy .an-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.s-anatomy .an-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.s-anatomy .an-group-h{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;color:#01040a;letter-spacing:-0.01em}
+.s-anatomy .an-num{width:32px;height:32px;border-radius:50%;background:#2b44d6;color:#d6f35b;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex:none}
+.s-anatomy .deck input{position:absolute;opacity:0;pointer-events:none;width:0;height:0}
+.s-anatomy .stage{position:relative;aspect-ratio:16/9;margin-top:18px}
+.s-anatomy .card{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#e4e8f3;transform-origin:50% 0;transition:transform .35s ease,filter .35s ease;box-shadow:0 10px 24px rgba(18,26,51,.14)}
+.s-anatomy .card img{display:block;width:100%;height:100%;object-fit:cover}
+.s-anatomy .chip{position:absolute;left:10px;bottom:10px;background:rgba(1,4,10,.78);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
+.s-anatomy .card.k0,.s-anatomy .card.k1{transform:translateY(-16px) scale(.92);filter:brightness(.8);z-index:1}
+.s-anatomy .card.single{transform:none;filter:none}
+.s-anatomy .deck input:nth-of-type(1):checked ~ .stage .k0,.s-anatomy .deck input:nth-of-type(2):checked ~ .stage .k1{transform:none;filter:none;z-index:2}
+.s-anatomy .go{position:absolute;inset:-18px 0 0 0;z-index:3;cursor:pointer;display:none}
+.s-anatomy .deck input:nth-of-type(1):checked ~ .stage .go1,.s-anatomy .deck input:nth-of-type(2):checked ~ .stage .go0{display:block}
+.s-anatomy .dots{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:#5d616a}
+.s-anatomy .dot{width:9px;height:9px;border-radius:50%;background:#c9cfdd;cursor:pointer}
+.s-anatomy .deck input:nth-of-type(1):checked ~ .dots .t0,.s-anatomy .deck input:nth-of-type(2):checked ~ .dots .t1{background:#2b44d6;width:22px;border-radius:5px}
+.s-anatomy .dots span{margin-left:4px}
+@media (max-width:900px){.s-anatomy .an-row{flex-direction:column}
+.s-anatomy .an-grid{grid-template-columns:minmax(0,1fr)}}
+/* Pipeline */
+.s-pipeline{margin:0;background:#121a33;font-family:Manrope,Arial,sans-serif;color:#fff}
+.s-pipeline a{color:#d6f35b}
+.s-pipeline a:hover{color:#eaff9a}
+@media (max-width:1000px){.s-pipeline .pl-row{flex-direction:column}
+.s-pipeline .pl-arrow{transform:rotate(90deg);align-self:center}}
+/* OurCase */
+.s-ourcase{margin:0;background:#fff;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-ourcase a{color:#2b44d6}
+.s-ourcase a:hover{color:#1c2f9e}
+@media (max-width:700px){.s-ourcase .oc-pair{flex-direction:column}
+.s-ourcase .oc-pair>figure{width:100%;flex:none!important}
+.s-ourcase .oc-pair>div{transform:rotate(90deg)}
+.s-ourcase .oc-met{grid-template-columns:minmax(0,1fr)!important}}
+/* Teacher */
+.s-teacher{margin:0;background:#0b1229;font-family:Manrope,Arial,sans-serif;color:#fff}
+.s-teacher a{color:#d6f35b}
+.s-teacher a:hover{color:#eaff9a}
+.s-teacher .tc-stat+.tc-stat{border-left:1px solid rgba(214,243,91,0.45)}
+.s-teacher .tc-stat:first-child{padding-left:0!important}
+@media (max-width:760px){.s-teacher .tc-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.s-teacher .tc-stat{padding:16px 14px!important}
+.s-teacher .tc-stat:nth-child(odd){border-left:0!important;padding-left:0!important}
+.s-teacher .tc-stat:nth-child(n+3){border-top:1px solid rgba(214,243,91,0.45)}}
+@media (max-width:1000px){.s-teacher .tc-wrap{flex-direction:column;align-items:stretch!important;gap:22px!important}
+.s-teacher .tc-text{display:contents!important}
+.s-teacher .tc-a{order:1}
+.s-teacher .tc-vids{order:2;margin-top:0!important;max-width:none!important;width:100%}
+.s-teacher .tc-b{order:3}
+.s-teacher .tc-stats{margin-top:-12px}
+.s-teacher .tc-vids{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.s-teacher .tc-media{aspect-ratio:3/4!important}}
+/* Growth */
+.s-growth{margin:0;background:#fff;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-growth a{color:#2b44d6}
+.s-growth a:hover{color:#1c2f9e}
+@media (max-width:860px){.s-growth .gr-row{flex-direction:column;align-items:stretch!important}
+.s-growth .gr-col{min-height:0!important;flex:none!important}}
+/* Program */
+.s-program{margin:0;background:#fff;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-program a{color:#2b44d6}
+.s-program a:hover{color:#1c2f9e}
+/* Apply */
+.s-apply{margin:0;background:#fff;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-apply a{color:#2b44d6}
+.s-apply a:hover{color:#1c2f9e}
+.s-apply input::placeholder{color:#7b7f88}
+.s-apply input:focus{outline:2px solid #d6f35b;outline-offset:1px}
+/* FAQ */
+.s-faq{margin:0;background:#fff;font-family:Manrope,Arial,sans-serif;color:#1d1f24}
+.s-faq a{color:#2b44d6}
+.s-faq a:hover{color:#1c2f9e}
+.s-faq summary{cursor:pointer;list-style:none}
+.s-faq summary::-webkit-details-marker{display:none}
+.s-faq details[open] .faq-sign{transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<main>
+<section id="top" class="s-main"><div style="box-sizing: border-box; padding: 20px 24px 48px; display: flex; flex-direction: column; align-items: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 32px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid #e6e8ec; border-radius: 16px">
+<div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+<div style="font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: #01040a">Visual<span style="color: #2b44d6">360</span> <span style="font-size: 13px; font-weight: 800; color: #01040a; background: #d6f35b; padding: 3px 8px; border-radius: 6px; vertical-align: 3px">AI&nbsp;Studio</span></div>
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #4a4e57">Набір [МІСЯЦЬ] · до [ДАТА]</div>
+</div>
+<a href="#form" style="text-decoration: none; background: #d6f35b; color: #01040a; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 12px; min-height: 44px; box-sizing: border-box; display: flex; align-items: center">Отримати програму</a>
+</header>
+
+<main class="hero-main" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+
+<section class="hero-left" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 8px; background: #eef1ff; color: #1c2f9e; font-weight: 700; font-size: 14px; padding: 8px 14px; border-radius: 999px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="M10 9l5 3-5 3z"></path></svg>
+Нова професія: AI-аніматор для брендів
+</div>
+
+<h1 style="margin: 0; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; color: #01040a; text-wrap: balance">Навчимо створювати <span style="color: #2b44d6">AI-відео</span> для бізнесу з нуля й доведемо до перших замовлень з доходом <span style="background: #d6f35b; padding: 0 6px; border-radius: 6px; white-space: nowrap">$2,000–5,000</span> на місяць</h1>
+
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #3a3e46; max-width: 600px; text-wrap: pretty">AI-відео для Instagram, реклами й колаборацій з брендами — без малювання і без студії. Навчимо створювати сценарій, персонажів, анімацію, голос і монтаж. Бізнес платитиме тобі від <b style="color: #01040a">$50 за ролик</b> до <b style="color: #01040a">$1,500 за серію мультфільмів</b>.</p>
+
+<form id="form" class="hero-form" style="display: flex; flex-direction: column; gap: 12px; max-width: 600px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4a4e57">Твоє ім&#39;я
+<input type="text" placeholder="Напр. Ана Лопес" style="font: inherit; font-size: 16px; font-weight: 500; color: #1d1f24; padding: 14px 16px; border: 1px solid #d9dce2; border-radius: 12px; background: #f7f8fa"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4a4e57">Твоя пошта
+<input type="email" placeholder="tvoya@poshta.com" style="font: inherit; font-size: 16px; font-weight: 500; color: #1d1f24; padding: 14px 16px; border: 1px solid #d9dce2; border-radius: 12px; background: #f7f8fa"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4a4e57">Твій WhatsApp
+<div style="display: flex; align-items: stretch; border: 1px solid #d9dce2; border-radius: 12px; background: #f7f8fa; overflow: hidden">
+<span style="display: flex; align-items: center; padding: 0 14px; font-size: 16px; font-weight: 700; color: #1d1f24; border-right: 1px solid #d9dce2">+52</span>
+<input type="tel" placeholder="55 1234 5678" style="flex: 1; min-width: 0; font: inherit; font-size: 16px; font-weight: 500; color: #1d1f24; padding: 14px 16px; border: 0; background: transparent"></div></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4a4e57">Твій досвід
+<select style="font: inherit; font-size: 16px; font-weight: 500; color: #1d1f24; padding: 14px 16px; border: 1px solid #d9dce2; border-radius: 12px; background: #f7f8fa"><option>Починаю з нуля</option><option>Користуюся ChatGPT / AI для себе</option><option>Роблю контент, монтаж або дизайн</option></select></label>
+<button type="submit" style="font: inherit; font-size: 18px; font-weight: 800; color: #01040a; background: #d6f35b; border: 0; border-radius: 12px; padding: 18px 24px; min-height: 56px; cursor: pointer">Отримати програму й 3 уроки</button>
+
+<div class="form-ok" role="status" hidden style="background: #effbe0; color: #24500f; font-weight: 700; font-size: 15px; padding: 12px 16px; border-radius: 12px">Готово! Скоро напишемо тобі у WhatsApp.</div>
+
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5d616a">Напишемо у WhatsApp і надішлемо програму. Надсилаючи форму, ти приймаєш нашу <a href="#">політику конфіденційності</a>.</p>
+</form>
+
+<div class="hero-proof" style="display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.4; color: #4a4e57">
+<div style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #eef1ff; color: #2b44d6; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></div>
+<div>Наш власний AI-мультфільм дав заявки <b style="color: #01040a">в 3 рази дешевше</b>, ніж звичайна реклама</div>
+</div>
+</section>
+
+<section class="hero-media" style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="hero-media-box" style="position: relative; min-height: 440px; flex: 1; border-radius: 20px; background: #121a33; overflow: hidden; box-sizing: border-box">
+<video data-hero src="media/hero-showreel.mp4" poster="media/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Шоурил: AI-мультфільми, трейлер до AI-фільму, серія мультиків, ролик для бренду, AI-аватар" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></video>
+<div style="position: absolute; right: 20px; top: 20px; background: #01040a; color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700">Фрагмент нашого AI-мультфільму</div>
+<div style="position: absolute; left: 20px; bottom: 20px; background: #fff; border-radius: 16px; padding: 14px 18px; box-shadow: 0 12px 32px rgba(1,4,10,0.2); display: flex; align-items: center; gap: 12px">
+<div style="width: 40px; height: 40px; border-radius: 50%; background: #effbe0; display: flex; align-items: center; justify-content: center; color: #2f7a12">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 12px; font-weight: 600; color: #5d616a">Приклад оплати · серія з 20 роликів для кав&#39;ярні</div>
+<div style="font-size: 22px; font-weight: 800; color: #01040a">+$1,200.00</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 340px; display: flex; gap: 16px; align-items: flex-start; padding: 24px; background: #f1fbd0; border: 1px solid #d6f35b; border-radius: 20px">
+<div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #d6f35b; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01040a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 600; color: #01040a; text-wrap: pretty">Не треба вміти малювати чи знати 3D — малює й анімує AI</p>
+</div>
+<div style="flex: 2 1 340px; display: flex; gap: 16px; align-items: flex-start; padding: 24px; background: #f1fbd0; border: 1px solid #d6f35b; border-radius: 20px">
+<div style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #d6f35b; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#01040a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 600; color: #01040a; text-wrap: pretty">Працюй з дому з ноутбука, паралельно з теперішньою роботою</p>
+</div>
+<div style="flex: 1 1 240px; display: flex; gap: 12px; align-items: flex-start; padding: 24px 20px; background: #f4f6f9; border-radius: 20px">
+<div style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #eef1ff; display: flex; align-items: center; justify-content: center; color: #2b44d6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 600; color: #01040a; text-wrap: pretty">Навчання з куратором і допомога з першими клієнтами</p>
+</div>
+</div>
+
+</div>
+</div></section>
+
+<section id="formats" class="s-formats"><div style="box-sizing: border-box; padding: 72px 24px; background: #f4f6f9; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2b44d6">За що платять</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #01040a; text-wrap: balance">Бізнесу потрібні ролики щотижня. AI-відео — найшвидший і найдешевший спосіб їх зробити</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3a3e46; text-wrap: pretty">Кав&#39;ярні, клініки, онлайн-магазини, блогери й агенції замовляють мультики для Instagram, TikTok і реклами. Студія, яка малює 2D- чи 3D-анімацію вручну, бере тисячі доларів за хвилину. Ти робиш мультфільм з AI за години, тож береш дешевше — і клієнт замовляє не один ролик, а цілу серію.</p>
+</div>
+
+<div class="fm-row" style="display: flex; gap: 16px; align-items: stretch">
+
+<article style="flex: 1 1 0; min-width: 0; background: #fff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #121a33">
+<video src="media/trailer.mp4" poster="media/trailer-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Трейлер AI-фільму: дівчина з левом, роботи, монстри" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<span style="position: absolute; left: 10px; top: 10px; background: #d6f35b; color: #01040a; font-size: 12px; font-weight: 800; padding: 5px 9px; border-radius: 8px">Наша робота · трейлер</span>
+</div>
+<div style="font-size: 13px; font-weight: 700; color: #2b44d6; text-transform: uppercase; letter-spacing: 0.04em">Кіно й трейлери</div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800; color: #01040a">Трейлер до AI-фільму</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4e57">Динамічна нарізка на 20–30 секунд для фільму, серіалу чи кліпу</p>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 16px; border-top: 1px solid #e6e8ec">
+<span style="font-size: 14px; color: #5d616a">2–3 дні роботи</span>
+<span style="font-size: 30px; font-weight: 800; color: #01040a">$200</span>
+</div>
+</article>
+
+<div class="fm-op" style="flex: none; align-self: center; width: 44px; height: 44px; border-radius: 50%; background: #01040a; color: #d6f35b; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800" aria-hidden="true">+</div>
+
+<article style="flex: 1 1 0; min-width: 0; background: #fff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #121a33">
+<video data-sid="series" src="media/series.mp4" poster="media/series-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI-мультик: кухар у фартуху танцює на кухні" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<span style="position: absolute; left: 10px; top: 10px; background: rgba(1,4,10,0.78); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px">Приклад · серія мультиків</span>
+<button type="button" class="snd-btn" data-snd="series" aria-label="Увімкнути звук" aria-pressed="false" style="position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; background: rgba(1,4,10,0.78); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer"><span class="ic-off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M22 9l-6 6"></path><path d="M16 9l6 6"></path></svg></span><span class="ic-on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></span></button>
+</div>
+<div style="font-size: 13px; font-weight: 700; color: #2b44d6; text-transform: uppercase; letter-spacing: 0.04em">Серії мультиків</div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800; color: #01040a">Серія з 20 мультиків для кав&#39;ярні</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4e57">Ті самі герої в кожному ролику, контент на місяць уперед · за такі серії платять $1,000–1,500</p>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 16px; border-top: 1px solid #e6e8ec">
+<span style="font-size: 14px; color: #5d616a">Близько 2 тижнів</span>
+<span style="font-size: 30px; font-weight: 800; color: #01040a">$1,200</span>
+</div>
+</article>
+
+<div class="fm-op" style="flex: none; align-self: center; width: 44px; height: 44px; border-radius: 50%; background: #01040a; color: #d6f35b; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800" aria-hidden="true">+</div>
+
+<article style="flex: 1 1 0; min-width: 0; background: #fff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #121a33">
+<video src="media/brand.mp4" poster="media/brand-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI-відео для бренду одягу: модель у чорній сукні" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<span style="position: absolute; left: 10px; top: 10px; background: rgba(1,4,10,0.78); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px">Приклад · бренд одягу</span>
+</div>
+<div style="font-size: 13px; font-weight: 700; color: #2b44d6; text-transform: uppercase; letter-spacing: 0.04em">Колаборації з брендами</div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800; color: #01040a">AI-відео для бренду одягу</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4e57">Модель у сукні бренду — без фотостудії, моделі й знімальної групи</p>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 16px; border-top: 1px solid #e6e8ec">
+<span style="font-size: 14px; color: #5d616a">Близько тижня</span>
+<span style="font-size: 30px; font-weight: 800; color: #01040a">$600</span>
+</div>
+</article>
+
+<div class="fm-op" style="flex: none; align-self: center; width: 44px; height: 44px; border-radius: 50%; background: #01040a; color: #d6f35b; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800" aria-hidden="true">+</div>
+
+<article style="flex: 1 1 0; min-width: 0; background: #fff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #121a33">
+<video data-sid="avatar" src="media/avatar.mp4" poster="media/avatar-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="AI-аватар: 3D-модель голови в Blender і реалістичне обличчя, яке повторює міміку" style="width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<span style="position: absolute; left: 10px; top: 10px; background: rgba(1,4,10,0.78); color: #fff; font-size: 12px; font-weight: 700; padding: 5px 9px; border-radius: 8px">Приклад · AI-аватар</span>
+<button type="button" class="snd-btn" data-snd="avatar" aria-label="Увімкнути звук" aria-pressed="false" style="position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; padding: 0; background: rgba(1,4,10,0.78); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer"><span class="ic-off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M22 9l-6 6"></path><path d="M16 9l6 6"></path></svg></span><span class="ic-on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></span></button>
+</div>
+<div style="font-size: 13px; font-weight: 700; color: #2b44d6; text-transform: uppercase; letter-spacing: 0.04em">AI-аватари</div>
+<h3 style="margin: 0; font-size: 21px; line-height: 1.25; font-weight: 800; color: #01040a">AI-аватар для експерта чи бренду</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4e57">Цифровий двійник, який говорить і знімається у роликах замість людини</p>
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 16px; border-top: 1px solid #e6e8ec">
+<span style="font-size: 14px; color: #5d616a">Близько тижня</span>
+<span style="font-size: 30px; font-weight: 800; color: #01040a">$400</span>
+</div>
+</article>
+</div>
+
+<div class="fm-total" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; background: #2b44d6; color: #fff; border-radius: 20px; padding: 24px 28px">
+<div style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #01040a; color: #d6f35b; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800" aria-hidden="true">=</div>
+<div style="font-size: 17px; font-weight: 600; line-height: 1.4; color: #dfe4ff">Разом за місяць: 4 клієнти</div>
+<div style="font-size: 46px; font-weight: 800; letter-spacing: -0.02em; color: #d6f35b">$2,400</div>
+<div style="font-size: 15px; line-height: 1.45; color: #dfe4ff">Робота у своєму темпі, з дому</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5d616a; max-width: 720px">Ціни — скромний приклад для старту. Для порівняння: фрилансери з AI-анімацією беруть приблизно $175–450 за готову хвилину, а студії ручної 2D-анімації — від $1,000. Приклад, а не обіцянка доходу.</p>
+<a href="#apply-form" style="text-decoration: none; background: #d6f35b; color: #01040a; font-weight: 800; font-size: 17px; padding: 16px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: flex; align-items: center">Залишити заявку на безкоштовну консультацію</a>
+</div>
+
+</div>
+</div></section>
+
+<section id="anatomy" class="s-anatomy"><div style="box-sizing: border-box; padding: 80px 24px; background: #f4f6f9; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 48px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2b44d6">З чого складається мультфільм</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #01040a; text-wrap: balance">Мультфільм — це конструктор: персонажі, локації й предмети</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3a3e46; text-wrap: pretty">Ти не малюєш кожен кадр. Спочатку створюєш набір заготовок, а потім збираєш із них будь-яку сцену, як із деталей. Ось готовий ролик і все, з чого він зібраний.</p>
+</div>
+
+<div class="an-row" style="display: flex; gap: 24px; align-items: stretch">
+<figure style="margin: 0; flex: 1.55 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #121a33">
+<video data-sid="film" src="media/cartoon.mp4" poster="media/cartoon-poster.jpg" autoplay muted loop playsinline preload="metadata" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<div style="position: absolute; left: 12px; top: 12px; background: #d6f35b; color: #01040a; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 800; pointer-events: none">Зроблено з AI</div>
+<button type="button" class="snd-btn" data-snd="film" aria-label="Увімкнути звук" aria-pressed="false" style="position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; background: rgba(1,4,10,0.78); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer"><span class="ic-off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M22 9l-6 6"></path><path d="M16 9l6 6"></path></svg></span><span class="ic-on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></span></button>
+</div>
+<figcaption style="font-size: 14px; font-weight: 700; color: #01040a">Готовий мультфільм <span style="font-weight: 600; color: #5d616a">· 1:25, зі звуком</span></figcaption>
+</figure>
+
+<div style="flex: 1 1 0; min-width: 0; background: #121a33; border-radius: 18px; padding: 28px 26px; display: flex; flex-direction: column; gap: 20px; color: #fff">
+<div style="font-size: 22px; font-weight: 800; line-height: 1.25">Персонажі + локації + предмети = <span style="color: #d6f35b">мультфільм</span></div>
+<div style="display: flex; gap: 12px"><div class="an-num">1</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 16px; font-weight: 800">Персонажі</div><div style="font-size: 15px; line-height: 1.5; color: #c3c9df">Кожного героя генеруєш один раз: спереду, ззаду й крупним планом. Тож у кожній сцені він виглядає однаково.</div></div></div>
+<div style="display: flex; gap: 12px"><div class="an-num">2</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 16px; font-weight: 800">Локації</div><div style="font-size: 15px; line-height: 1.5; color: #c3c9df">Місця, де відбувається дія. Одну вулицю використовуєш у десятках кадрів.</div></div></div>
+<div style="display: flex; gap: 12px"><div class="an-num">3</div><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 16px; font-weight: 800">Предмети</div><div style="font-size: 15px; line-height: 1.5; color: #c3c9df">Речі, важливі для сюжету, як-от візок із морозивом. Вони теж однакові в усіх кадрах.</div></div></div>
+</div>
+</div>
+
+<div class="an-grid">
+<div class="an-col">
+<div class="an-group-h"><div class="an-num">1</div>Персонажі</div>
+<div class="deck">
+<input type="radio" name="d1" id="d1c0" checked>
+<input type="radio" name="d1" id="d1c1">
+<div class="stage">
+<div class="card k0"><img src="media/char-leo.jpg" alt="Лист персонажа: хлопчик Лео в синій футболці й фартусі"><span class="chip">Хлопчик Лео</span></div>
+<div class="card k1"><img src="media/char-man.jpg" alt="Лист персонажа: чоловік у темному костюмі, спереду, ззаду й крупним планом"><span class="chip">Лікар</span></div>
+<label class="go go1" for="d1c1" aria-label="Наступна картинка"></label><label class="go go0" for="d1c0" aria-label="Наступна картинка"></label>
+</div>
+<div class="dots"><label class="dot t0" for="d1c0" aria-label="Картинка 1"></label><label class="dot t1" for="d1c1" aria-label="Картинка 2"></label><span>натисни, щоб гортати</span></div>
+</div>
+</div>
+<div class="an-col">
+<div class="an-group-h"><div class="an-num">2</div>Локації</div>
+<div class="deck">
+<input type="radio" name="d2" id="d2c0" checked>
+<input type="radio" name="d2" id="d2c1">
+<div class="stage">
+<div class="card k0"><img src="media/loc-street.jpg" alt="Локація: сонячна вулиця з пекарнею й кав'ярнею"><span class="chip">Вулиця з крамницями</span></div>
+<div class="card k1"><img src="media/loc-bedroom.jpg" alt="Локація: спальня з ліжком і тумбочкою у вечірньому світлі"><span class="chip">Спальня</span></div>
+<label class="go go1" for="d2c1" aria-label="Наступна картинка"></label><label class="go go0" for="d2c0" aria-label="Наступна картинка"></label>
+</div>
+<div class="dots"><label class="dot t0" for="d2c0" aria-label="Картинка 1"></label><label class="dot t1" for="d2c1" aria-label="Картинка 2"></label><span>натисни, щоб гортати</span></div>
+</div>
+</div>
+<div class="an-col">
+<div class="an-group-h"><div class="an-num">3</div>Предмети</div>
+<div class="deck"><div class="stage"><div class="card single"><img src="media/prop-cart.jpg" alt="Предмет: жовтий візок із морозивом з трьох ракурсів"><span class="chip">Візок із морозивом</span></div></div></div>
+</div>
+</div>
+
+</div>
+</div></section>
+
+<section id="pipeline" class="s-pipeline"><div style="box-sizing: border-box; padding: 80px 24px; background: #121a33; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 44px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #d6f35b">Як це робиться</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #fff; text-wrap: balance">5 кроків і 5 AI-інструментів — від ідеї до готового мультфільму</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #c3c9df; text-wrap: pretty">Ти не малюєш і не анімуєш вручну. Ти — режисер: ставиш задачу кожному інструменту й збираєш результат в одну історію.</p>
+</div>
+
+<div class="pl-row" style="display: flex; align-items: stretch; gap: 10px">
+
+<div style="flex: 1 1 0; min-width: 0; background: #1c2647; border: 1px solid #2c3866; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 800; color: #9aa6d6">КРОК 1</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6f35b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13 7l4 4"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #fff">Сценарій</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c3c9df">Пишеш історію, репліки й розкадровку під бриф клієнта</p>
+<div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #121a33; background: #d6f35b; border-radius: 8px; padding: 6px 10px; align-self: flex-start">Claude · ChatGPT</div>
+</div>
+
+<div class="pl-arrow" style="flex: none; align-self: center; color: #d6f35b" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></div>
+
+<div style="flex: 1 1 0; min-width: 0; background: #1c2647; border: 1px solid #2c3866; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 800; color: #9aa6d6">КРОК 2</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6f35b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #fff">Персонажі й кадри</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c3c9df">Створюєш героя бренду, і він виглядає однаково в кожній сцені</p>
+<div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #121a33; background: #d6f35b; border-radius: 8px; padding: 6px 10px; align-self: flex-start">Midjourney · Nano Banana</div>
+</div>
+
+<div class="pl-arrow" style="flex: none; align-self: center; color: #d6f35b" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></div>
+
+<div style="flex: 1 1 0; min-width: 0; background: #1c2647; border: 1px solid #2c3866; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 800; color: #9aa6d6">КРОК 3</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6f35b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M10 9l5 3-5 3z"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #fff">Анімація</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c3c9df">Оживляєш кожен кадр: рух, міміка, робота камери</p>
+<div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #121a33; background: #d6f35b; border-radius: 8px; padding: 6px 10px; align-self: flex-start">Kling · Veo · Seedance</div>
+</div>
+
+<div class="pl-arrow" style="flex: none; align-self: center; color: #d6f35b" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></div>
+
+<div style="flex: 1 1 0; min-width: 0; background: #1c2647; border: 1px solid #2c3866; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 800; color: #9aa6d6">КРОК 4</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6f35b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #fff">Голос і музика</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c3c9df">Озвучуєш героїв будь-якою мовою й додаєш музику</p>
+<div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #121a33; background: #d6f35b; border-radius: 8px; padding: 6px 10px; align-self: flex-start">ElevenLabs · Suno</div>
+</div>
+
+<div class="pl-arrow" style="flex: none; align-self: center; color: #d6f35b" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></div>
+
+<div style="flex: 1 1 0; min-width: 0; background: #1c2647; border: 1px solid #2c3866; border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 800; color: #9aa6d6">КРОК 5</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6f35b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M8.5 7.5L20 18"></path><path d="M8.5 16.5L20 6"></path></svg></div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #fff">Монтаж</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #c3c9df">Збираєш сцени, субтитри й версії під Reels і YouTube</p>
+<div style="margin-top: auto; font-size: 13px; font-weight: 700; color: #121a33; background: #d6f35b; border-radius: 8px; padding: 6px 10px; align-self: flex-start">CapCut</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 340px; display: flex; gap: 14px; align-items: flex-start; padding: 22px; background: #1c2647; border-radius: 18px">
+<svg style="flex: none" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d6f35b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #e4e8f6">Інструменти змінюються щомісяця — ми вчимо процес, тож ти легко перейдеш на новий сервіс</p>
+</div>
+<div style="flex: 1 1 340px; display: flex; gap: 14px; align-items: flex-start; padding: 22px; background: #1c2647; border-radius: 18px">
+<svg style="flex: none" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d6f35b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #e4e8f6">Готові шаблони промптів і сценаріїв: перший ролик зробиш уже на першому тижні</p>
+</div>
+</div>
+
+</div>
+</div></section>
+
+<section id="case" class="s-ourcase"><div style="box-sizing: border-box; padding: 80px 24px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 56px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 860px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2b44d6">Ми перевірили на собі</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #01040a; text-wrap: balance">Ми зробили AI-мультфільм для власної реклами — і заявки стали втричі дешевшими</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3a3e46; text-wrap: pretty">Саме тому бренди готові платити за такі ролики: вони дешевше приводять клієнтів. Ми запустили 4-хвилинний мультфільм як рекламу нашої школи й порівняли його зі звичайними креативами.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="oc-pair" style="display: flex; align-items: center; gap: 12px">
+<figure style="margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #e4e8f3">
+<video src="media/case-original.mp4" poster="media/case-original-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Справжнє відео: Олексій на будівництві" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
+</div>
+<figcaption style="font-size: 14px; font-weight: 700; color: #01040a; text-align: center">Справжнє відео</figcaption>
+</figure>
+<div style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #01040a; color: #d6f35b; display: flex; align-items: center; justify-content: center" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></div>
+<figure style="margin: 0; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #121a33">
+<video src="media/case-ai.mp4" poster="media/case-ai-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Те саме відео в мультяшному стилі" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>
+<div style="position: absolute; left: 12px; top: 12px; background: #d6f35b; color: #01040a; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 800">Зроблено з AI</div>
+</div>
+<figcaption style="font-size: 14px; font-weight: 700; color: #01040a; text-align: center">AI-версія</figcaption>
+</figure>
+</div>
+</div>
+
+<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div class="oc-met" style="flex: 1 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="background: #f4f6f9; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600; color: #5d616a; line-height: 1.4">Заявка зі звичайної реклами</div>
+<div style="font-size: 40px; font-weight: 800; color: #5d616a; letter-spacing: -0.02em">$5–6</div>
+</div>
+<div style="background: #2b44d6; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 14px; font-weight: 600; color: #dfe4ff; line-height: 1.4">Заявка з AI-мультфільму</div>
+<div style="font-size: 40px; font-weight: 800; color: #d6f35b; letter-spacing: -0.02em">$1.5–2</div>
+</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; background: #f1fbd0; border: 1px solid #d6f35b; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 26px; font-weight: 800; color: #01040a">У 3 рази дешевше</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3a3e46">І це нова аудиторія: мультфільм дивляться люди, яких звичайна реклама не зачіпала. Навіть із нижчою конверсією в продаж такий ролик окупається краще.</p>
+</div>
+<p style="flex: 1 1 100%; margin: 0; font-size: 13px; line-height: 1.5; color: #5d616a">Дані реклами курсів Visual360, [ПЕРІОД ЗАПУСКУ].</p>
+</div>
+</div>
+
+
+</div>
+</div></section>
+
+<section id="team" class="s-teacher"><div style="box-sizing: border-box; padding: 88px 24px; background: #0b1229; display: flex; justify-content: center">
+<div class="tc-wrap" style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<div class="tc-vids" style="flex: 1 1 420px; min-width: 0; max-width: 520px; margin-top: 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div class="tc-media" style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #1b2547">
+<video src="media/speaker-oleksii.mp4" poster="media/speaker-oleksii-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Олексій, співзасновник Visual360, розповідає про курс" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block"></video>
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 20px; font-weight: 800; color: #fff">Олексій</div>
+<div style="font-size: 14px; line-height: 1.4; font-weight: 600; color: #9aa6d6">Співзасновник Visual360, директор маркетингового відділу</div>
+</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div class="tc-media" style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #1b2547">
+<video src="media/speaker-viktor.mp4" poster="media/speaker-viktor-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Віктор, співзасновник Visual360, розповідає про курс" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block"></video>
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 20px; font-weight: 800; color: #fff">Віктор</div>
+<div style="font-size: 14px; line-height: 1.4; font-weight: 600; color: #9aa6d6">Співзасновник Visual360, директор технічного відділу</div>
+</figcaption>
+</figure>
+</div>
+
+<div class="tc-text" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div class="tc-a" style="font-size: 14px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #9aa6d6">Хто вчить</div>
+<h2 class="tc-a" style="margin: 0; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -0.025em; color: #fff; text-wrap: balance">Visual360 — <span style="color: #d6f35b">студія 3D‑візуалізації</span> дизайнів інтер&#39;єрів, яка сама продає через рекламу</h2>
+<p class="tc-a" style="margin: 0; font-size: 19px; line-height: 1.55; color: #c3c9df; max-width: 620px; text-wrap: pretty">Ми робимо візуал для замовників із США й щомісяця запускаємо рекламу на тисячі людей. Вчимо тому, що використовуємо самі: <b style="color: #fff">як зробити ролик, який приводить клієнтів, а не просто гарний.</b></p>
+
+<div class="tc-stats tc-b" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid #d6f35b; border-bottom: 2px solid #d6f35b">
+<div class="tc-stat" style="display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; min-width: 0"><div style="font-size: 34px; font-weight: 800; color: #d6f35b; letter-spacing: -0.02em; white-space: nowrap">14</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9aa6d6; line-height: 1.5">років на ринку візуалізації</div></div>
+<div class="tc-stat" style="display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; min-width: 0"><div style="font-size: 34px; font-weight: 800; color: #d6f35b; letter-spacing: -0.02em; white-space: nowrap">80</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9aa6d6; line-height: 1.5">людей у штаті</div></div>
+<div class="tc-stat" style="display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; min-width: 0"><div style="font-size: 34px; font-weight: 800; color: #d6f35b; letter-spacing: -0.02em; white-space: nowrap">200</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9aa6d6; line-height: 1.5">спеціалістів віддалено</div></div>
+<div class="tc-stat" style="display: flex; flex-direction: column; gap: 8px; padding: 18px 16px; min-width: 0"><div style="font-size: 34px; font-weight: 800; color: #d6f35b; letter-spacing: -0.02em; white-space: nowrap">16</div><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9aa6d6; line-height: 1.5">країн на 3 континентах</div></div>
+</div>
+
+<p class="tc-b" style="margin: 0; padding-left: 16px; border-left: 2px solid #d6f35b; font-size: 17px; line-height: 1.5; color: #c3c9df">Не теорія з інтернету: наш власний AI-мультфільм дав заявки втричі дешевше, ніж звичайна реклама.</p>
+
+<a class="tc-b" href="#apply-form" style="align-self: flex-start; text-decoration: none; background: #d6f35b; color: #01040a; font-weight: 800; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; padding: 18px 28px; border-radius: 14px; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 10px">Отримати програму й 3 уроки <span aria-hidden="true">→</span></a>
+</div>
+
+</div>
+</div></section>
+
+<section id="growth" class="s-growth"><div style="box-sizing: border-box; padding: 80px 24px; background: #f4f6f9; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 44px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #01040a; text-wrap: balance">Як вирости до <span style="background: #d6f35b; padding: 0 6px; border-radius: 6px">$5,000</span> на місяць</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3a3e46">Три сходинки: від першого ролика для бізнесу поруч — до брендів і агенцій із США.</p>
+</div>
+
+<div class="gr-row" style="display: flex; gap: 16px; align-items: flex-end">
+
+<div class="gr-col" style="flex: 1 1 0; min-width: 0; min-height: 380px; box-sizing: border-box; background: #fff; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 800; color: #2b44d6; letter-spacing: 0.04em">КРОК 1 · 1–2 МІСЯЦІ</div>
+<div style="font-size: 36px; font-weight: 800; color: #01040a; letter-spacing: -0.02em">$1,000–2,000</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #01040a">Перші клієнти поруч</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3a3e46">Кав&#39;ярні, салони, клініки й магазини у твоєму місті. 3–5 роликів на місяць по $250–400.</p>
+</div>
+
+<div class="gr-col" style="flex: 1 1 0; min-width: 0; min-height: 440px; box-sizing: border-box; background: #3b4fc4; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 800; color: #dfe4ff; letter-spacing: 0.04em">КРОК 2 · 3–4 МІСЯЦІ</div>
+<div style="font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -0.02em">$2,500–3,500</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #fff">Постійні клієнти</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #e4e8ff">Бізнесу потрібен контент щотижня. 3–4 клієнти беруть серію роликів щомісяця за фіксовану суму — $600–900 з кожного.</p>
+</div>
+
+<div class="gr-col" style="flex: 1 1 0; min-width: 0; min-height: 500px; box-sizing: border-box; background: #121a33; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 800; color: #d6f35b; letter-spacing: 0.04em">КРОК 3 · 5–6 МІСЯЦІВ</div>
+<div style="font-size: 36px; font-weight: 800; color: #d6f35b; letter-spacing: -0.02em">$4,000–5,000</div>
+<h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #fff">Бренди й агенції із США</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #c3c9df">Рекламні ролики й мультфільми для колаборацій по $600–1,000. Замовлення через Upwork, Fiverr і агенції — листуєшся через перекладач.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5d616a; max-width: 640px">Розрахунок за ринковими ставками. Скільки заробиш ти, залежить від практики, портфоліо й клієнтів.</p>
+<a href="#apply-form" style="text-decoration: none; background: #d6f35b; color: #01040a; font-weight: 800; font-size: 17px; padding: 16px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: flex; align-items: center">Залишити заявку на безкоштовну консультацію</a>
+</div>
+
+</div>
+</div></section>
+
+<section id="program" class="s-program"><div style="box-sizing: border-box; padding: 80px 24px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-direction: column; gap: 40px">
+
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2b44d6">Програма</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #01040a; text-wrap: balance">10 модулів: від першого промпту до першого клієнта</h2>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px">
+
+<div style="background: #f4f6f9; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 800; color: #2b44d6">ЕТАП 1 · ТИЖДЕНЬ 1–2</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 800; color: #01040a">Основи й сценарій</h3>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; color: #3a3e46">
+<li>Як працює AI-анімація і які ролики купують</li>
+<li>Сценарій і розкадровка з Claude та ChatGPT</li>
+</ol>
+</div>
+
+<div style="background: #f4f6f9; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 800; color: #2b44d6">ЕТАП 2 · ТИЖДЕНЬ 3–6</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 800; color: #01040a">Виробництво</h3>
+<ol start="3" style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; color: #3a3e46">
+<li>Персонаж, який однаковий у кожній сцені</li>
+<li>Стилі: 2D, об&#39;ємний мультик, пластилін</li>
+<li>Анімація в Kling і Veo</li>
+<li>Голос, синхрон губ і музика</li>
+<li>Монтаж у CapCut</li>
+</ol>
+</div>
+
+<div style="background: #f4f6f9; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 800; color: #2b44d6">ЕТАП 3 · ТИЖДЕНЬ 7–8</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 800; color: #01040a">Ролик, який продає</h3>
+<ol start="8" style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; color: #3a3e46">
+<li>Хук, структура й заклик до дії — розбір нашого рекламного мультфільму</li>
+</ol>
+</div>
+
+<div style="background: #121a33; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 800; color: #d6f35b">ЕТАП 4 · ТИЖДЕНЬ 9–10</div>
+<h3 style="margin: 0; font-size: 21px; font-weight: 800; color: #fff">Перші клієнти</h3>
+<ol start="9" style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; color: #c3c9df">
+<li>Портфоліо з 20 роликів</li>
+<li>Де шукати клієнтів: місцевий бізнес, Instagram, Upwork і Fiverr. Ціна, бриф і договір</li>
+</ol>
+</div>
+</div>
+
+<div style="background: #f1fbd0; border: 1px solid #d6f35b; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<h3 style="margin: 0; font-size: 24px; font-weight: 800; color: #01040a">Що входить</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px 28px; font-size: 16px; line-height: 1.45; color: #01040a; font-weight: 600">
+<div style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b44d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Куратор перевіряє кожне завдання</div>
+<div style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b44d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Бібліотека готових промптів і сценаріїв</div>
+<div style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b44d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>20 роликів у портфоліо до кінця курсу</div>
+<div style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b44d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Уроки по 5–15 хвилин, у своєму темпі</div>
+<div style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b44d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Закрита спільнота й канал замовлень</div>
+<div style="display: flex; gap: 10px"><svg style="flex: none; margin-top: 2px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2b44d6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Доступ до матеріалів на рік</div>
+</div>
+</div>
+
+<a href="#apply-form" style="align-self: flex-start; text-decoration: none; background: #d6f35b; color: #01040a; font-weight: 800; font-size: 17px; padding: 16px 24px; border-radius: 12px; min-height: 52px; box-sizing: border-box; display: flex; align-items: center">Отримати детальну програму безкоштовно</a>
+
+</div>
+</div></section>
+
+<section id="apply" class="s-apply"><div style="box-sizing: border-box; padding: 80px 24px; background: #f4f6f9; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<section style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #2b44d6">Усе зрозуміло ще до заявки</div>
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #01040a">Що буде після заявки</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 16px; background: #fff; border-radius: 18px; padding: 20px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2b44d6; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><div><div style="font-size: 18px; font-weight: 800; color: #01040a">Залишаєш свій WhatsApp</div><div style="font-size: 15px; color: #4a4e57; line-height: 1.5; margin-top: 4px">І одразу отримуєш 3 безкоштовні уроки.</div></div></li>
+<li style="display: flex; gap: 16px; background: #fff; border-radius: 18px; padding: 20px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2b44d6; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><div><div style="font-size: 18px; font-weight: 800; color: #01040a">Тобі телефонує менеджер</div><div style="font-size: 15px; color: #4a4e57; line-height: 1.5; margin-top: 4px">Розповідає програму й вартість, відповідає на питання. Це ні до чого не зобов&#39;язує.</div></div></li>
+<li style="display: flex; gap: 16px; background: #fff; border-radius: 18px; padding: 20px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2b44d6; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><div><div style="font-size: 18px; font-weight: 800; color: #01040a">Записуєшся й починаєш того ж дня</div><div style="font-size: 15px; color: #4a4e57; line-height: 1.5; margin-top: 4px">Доступ до уроків приходить на пошту одразу. Можна оплатити частинами.</div></div></li>
+<li style="display: flex; gap: 16px; background: #fff; border-radius: 18px; padding: 20px"><span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #2b44d6; color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span><div><div style="font-size: 18px; font-weight: 800; color: #01040a">Перший мультфільм — уже на першому тижні</div><div style="font-size: 15px; color: #4a4e57; line-height: 1.5; margin-top: 4px">Куратор перевіряє завдання й допомагає з першими клієнтами.</div></div></li>
+</ol>
+</section>
+
+<section id="apply-form" style="flex: 1 1 440px; min-width: 0; background: #121a33; border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<h3 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; color: #fff">Залиш заявку й отримай у подарунок 3 уроки</h3>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: baseline; background: #1c2647; border-radius: 14px; padding: 14px 16px"><span style="flex: none; font-size: 13px; font-weight: 800; color: #d6f35b">УРОК 01</span><span style="font-size: 16px; font-weight: 600; color: #fff; line-height: 1.4">Свій перший AI-мультфільм за один вечір</span></div>
+<div style="display: flex; gap: 12px; align-items: baseline; background: #1c2647; border-radius: 14px; padding: 14px 16px"><span style="flex: none; font-size: 13px; font-weight: 800; color: #d6f35b">УРОК 02</span><span style="font-size: 16px; font-weight: 600; color: #fff; line-height: 1.4">Скільки платять бренди і за які ролики</span></div>
+<div style="display: flex; gap: 12px; align-items: baseline; background: #1c2647; border-radius: 14px; padding: 14px 16px"><span style="flex: none; font-size: 13px; font-weight: 800; color: #d6f35b">УРОК 03</span><span style="font-size: 16px; font-weight: 600; color: #fff; line-height: 1.4">Де новачку знайти перших клієнтів</span></div>
+</div>
+<form style="display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #c3c9df">Твоє ім&#39;я
+<input type="text" placeholder="Напр. Ана Лопес" style="font: inherit; font-size: 16px; font-weight: 500; color: #1d1f24; padding: 14px 16px; border: 0; border-radius: 12px; background: #fff"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #c3c9df">Твій WhatsApp
+<div style="display: flex; border-radius: 12px; background: #fff; overflow: hidden"><span style="display: flex; align-items: center; padding: 0 14px; font-size: 16px; font-weight: 700; color: #1d1f24; border-right: 1px solid #d9dce2">+52</span><input type="tel" placeholder="55 1234 5678" style="flex: 1; min-width: 0; font: inherit; font-size: 16px; font-weight: 500; color: #1d1f24; padding: 14px 16px; border: 0; background: transparent"></div></label>
+<button type="submit" style="font: inherit; font-size: 18px; font-weight: 800; color: #01040a; background: #d6f35b; border: 0; border-radius: 12px; padding: 18px 24px; min-height: 56px; cursor: pointer">Отримати 3 уроки й консультацію</button>
+
+<div class="form-ok" role="status" hidden style="background: #effbe0; color: #24500f; font-weight: 700; font-size: 15px; padding: 12px 16px; border-radius: 12px">Готово! Уроки надішлемо у WhatsApp, а менеджер зв&#39;яжеться з тобою.</div>
+
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #aab3d6">Надсилаючи форму, ти приймаєш нашу <a href="#" style="color: #d6f35b">політику конфіденційності</a>.</p>
+</form>
+</section>
+
+</div>
+</div></section>
+
+<section id="faq" class="s-faq"><div style="display: flex; flex-direction: column">
+<div style="box-sizing: border-box; padding: 80px 24px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; color: #01040a">Часті питання</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3a3e46">Немає твого питання? Залиш WhatsApp, і менеджер відповість.</p>
+<a href="#apply-form" style="align-self: flex-start; text-decoration: none; background: #d6f35b; color: #01040a; font-weight: 800; font-size: 16px; padding: 14px 20px; border-radius: 12px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center">Запитати у WhatsApp</a>
+</div>
+
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">Треба вміти малювати чи знати анімацію?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">Ні. Малюють і анімують AI-інструменти, а ти вчишся ставити їм задачу й збирати результат в історію. Курс розрахований на старт з нуля.</p>
+</details>
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">Який потрібен комп’ютер?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">Будь-який ноутбук зі стабільним інтернетом: усі інструменти працюють у браузері, потужна відеокарта не потрібна.</p>
+</details>
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">Чи можна працювати з телефона?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">Так, можна. Не в усіх AI-сервісах зручна мобільна версія, тож з телефона трохи складніше, ніж з комп’ютера, але загалом це цілком можливо.</p>
+</details>
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">Скільки коштують інструменти?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">На старті вистачає безкоштовних тарифів. Коли підуть замовлення, знадобляться 1–2 платні підписки — їхню вартість закладаєш у ціну ролика.</p>
+</details>
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">Я не знаю англійської. Це проблема?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">Ні. Інструменти розуміють іспанську, а з клієнтами із США листуєшся через перекладач.</p>
+</details>
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">AI швидко змінюється. Знання не застаріють?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">Ми вчимо процес: сценарій, персонаж, анімація, звук, монтаж. Він не змінюється, змінюються лише кнопки. Нові уроки додаємо, коли виходять нові інструменти.</p>
+</details>
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">Скільки часу на день потрібно?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">1–2 години на день вистачає, щоб пройти курс за 10 тижнів паралельно з роботою.</p>
+</details>
+
+<details style="background: #f4f6f9; border-radius: 16px; padding: 20px 22px">
+<summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; color: #01040a">Де шукати перших клієнтів?<span class="faq-sign" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #2b44d6; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700" aria-hidden="true">+</span></summary>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #3a3e46">Почнемо з місцевого бізнесу та Instagram, потім — Upwork, Fiverr і агенції. Цьому присвячено окремий модуль і канал замовлень.</p>
+</details>
+
+</div>
+
+</div>
+</div>
+
+<footer style="background: #0b1229; color: #c3c9df; box-sizing: border-box; padding: 48px 24px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 1200px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 800; font-size: 22px; color: #fff">Visual<span style="color: #d6f35b">360</span> AI Studio</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; max-width: 460px">Студія візуалізації та онлайн-школа. Вчимо робити AI-мультфільми, які приводять клієнтів брендам.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px">
+<a href="mailto:hello@visual360-studio.com" style="color: #fff">hello@visual360-studio.com</a>
+<a href="#" style="color: #c3c9df">Політика конфіденційності</a>
+<a href="#" style="color: #c3c9df">Términos y condiciones</a>
+<span style="font-size: 13px; color: #8a93b5">© 2026 Visual360 Studio</span>
+</div>
+</div>
+</footer>
+</div></section>
+</main>
+<script>
+(function () {
+  // ---------- sound buttons: one video with sound at a time ----------
+  var vids = {};
+  document.querySelectorAll('video[data-sid]').forEach(function (v) { v.muted = true; vids[v.dataset.sid] = v; });
+  function btnFor(id) { return document.querySelector('[data-snd="' + id + '"]'); }
+  function paint(id) {
+    var b = btnFor(id), v = vids[id]; if (!b || !v) return;
+    var on = !v.muted;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'Вимкнути звук' : 'Увімкнути звук');
+  }
+  function mute(id) { var v = vids[id]; if (v) { v.muted = true; paint(id); } }
+  function unmute(id) {
+    Object.keys(vids).forEach(function (k) { if (k !== id) mute(k); });
+    var v = vids[id]; if (!v) return;
+    v.muted = false;
+    var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; paint(id); });
+    paint(id);
+  }
+  document.querySelectorAll('[data-snd]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var id = b.dataset.snd, v = vids[id]; if (!v) return;
+      if (v.muted) unmute(id); else mute(id);
+    });
+  });
+  // sound switches off when its video leaves the screen
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.intersectionRatio < 0.6) mute(e.target.dataset.sid); });
+    }, { threshold: [0, 0.6, 1] });
+    Object.keys(vids).forEach(function (k) { io.observe(vids[k]); });
+  }
+
+  // ---------- autoplay: play videos only while visible (saves data on phones) ----------
+  var all = document.querySelectorAll('video[autoplay]');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  all.forEach(function (v) { v.muted = true; v.setAttribute('muted', ''); });
+  if (reduce) { all.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); }
+  else if ('IntersectionObserver' in window) {
+    var playIo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else { v.pause(); }
+      });
+    }, { rootMargin: '200px 0px' });
+    all.forEach(function (v) { playIo.observe(v); });
+  }
+
+  // ---------- forms (demo: no server yet, only shows the confirmation) ----------
+  document.querySelectorAll('form').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = f.querySelector('.form-ok'); if (ok) ok.hidden = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
